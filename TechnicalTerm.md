@@ -76,6 +76,9 @@ MPEG2-TS |       ↓
 
 ```
 
+
+
+
 - RBSP (Raw Byte Sequence Payload)
   - 圧縮済みの動画の生データ
   - 長さは byte アライメント
@@ -133,5 +136,107 @@ MPEG2-TS |       ↓
 - End of Stream
   - 映像/音声ストリーム全体の終端を示します
 - Filler Data
-  - データ量が少なすぎ、Spec を満たせない場合に挿入されるデータです
+  - データ量が少なすぎて規格の仕様を満たせない場合に挿入される無意味なデータです
+- VCL NAL ユニットと 非VCL NAL ユニット
+  - VCL NAL ユニットとは、nal_unit_type が 1 〜 5 のもので、VCL で生成された NAL ユニットを意味します
+  - 非VCL NAL ユニットとは、SPS や PPS の事で、nal_unit_type が 6以上のものを意味します
+- シーケンス
+
+### NAL Unit
+
+```cpp
+nal_unit( NumBytesInNALunit ) {                             Categories  Descriptor
+
+    forbidden_zero_bit                                      All         f(1)        1 bit, 常に 0
+    nal_ref_idc                                             All         u(2)        2 bit, 0 以外なら参照すべき idc があります
+    nal_unit_type                                           All         u(5)        5 bit, 
+    NumBytesInRBSP = 0
+    nalUnitHeaderBytes = 1
+    if ( nal_unit_type == 14 || nal_unit_type == 20 ) {
+        svc_extension_flag                                  All         u(1)
+        if( svc_extension_flag ) {
+            nal_unit_header_svc_extension( )                All             // specified in Annex G
+        } else {
+            nal_unit_header_mvc_extension( )                All             // specified in Annex H
+        }
+        nalUnitHeaderBytes += 3
+    }
+    for( i = nalUnitHeaderBytes; i < NumBytesInNALunit; i++ ) {
+        if( i + 2 < NumBytesInNALunit && next_bits( 24 ) == 0x000003 ) {
+            rbsp_byte[ NumBytesInRBSP++ ]                   All         b(8)
+            rbsp_byte[ NumBytesInRBSP++ ]                   All         b(8)
+            i += 2
+            emulation_prevention_three_byte                 All         f(8)    // equal to 0x03
+        } else {
+            rbsp_byte[ NumBytesInRBSP++ ]                   All         b(8)
+        }
+    }
+
+}
+```
+
+### 圧縮データの階層構造
+
+1. シーケンスレイヤ
+    - シーケンスデータ。圧縮された画像データ
+
+      ```
+      +-------+----+   +-------+----+   +-------
+      | GOP   | SH | + | GOP   | SH | + | ....
+      +-------+----+   +-------+----+   +-------
+      ```
+
+2. GOP レイヤ
+    - 15枚程度の Bピクチャ, Pピクチャ, Iピクチャ をまとめたもの
+
+      ```
+      +-------+   +---++---++---++---++---++---++---++---+     +---+
+      | GOP   | = | B || P || B || P || B || P || B || P | ... | I |
+      +-------+   +---++---++---++---++---++---++---++---+     +---+
+      ```
+
+3. ピクチャレイヤ
+    - 1つのピクチャ(B or P or I)を 16 line でスライスしたもの。 1 line = 1px と考えても良い
+
+      ```
+      +-------------------------+
+      | slice#1                 | 16 line
+      +-------------------------+
+      | slice#2                 |
+      +-------------------------+
+      |      :                  |
+      +-------------------------+
+      | slice#n                 |
+      +-------------------------+
+      ```
+
+4. スライスレイヤ
+    - 1つのスライスを 16 画素でさらにスライスしたもの。1画素 = 1px と考えても良い
+
+
+      ```
+      +-------------------------+   +----+----+----+----+----+-----+----+
+      | slice#n                 | = | MB | MB | MB | MB | MB | ... | MB |
+      +-------------------------+   +----+----+----+----+----+-----+----+
+      ```
+
+5. マクロブロックレイヤ
+    - 1つのマクロブロックは4つのYとCb,Crで構成されている
+
+      ```
+               +-----+-----+   +----+   +----+
+      +----+   |  Y  |  Y  | + | Cb | + | Cr | 8
+      | MB | = |-----+-----+   +----+   +----+
+      +----+   |  Y  |  Y  |              8
+               +-----+-----+
+                    16
+      ```
+
+6. ブロックレイヤ
+    - 略
+
+- GOP (Group of Picture), 15枚程度の画像群
+- SH (Sequence Header), 画像の開始点
+- MB (Macro Block), 4つの Y(輝度), 1つの Cb, 1つの Cr で構成される画素情報
+
 
