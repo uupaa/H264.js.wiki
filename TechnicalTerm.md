@@ -54,5 +54,38 @@ Pack       | SH1 | PKH1 | Some Packets          | PKH2 | .... | ...
   - これは人間が音のずれに対してより敏感なためです
 
   
-
 ## H.264/AVC
+
+- VCL (Video Coding Layer)
+  - ビデオ符号化レイヤ, 動画符号化を扱う、前段のシステム
+- NAL (Network Abstraction Layer)
+  - 符号化した情報を伝送/蓄積を行う次段のシステム
+
+
+```
+Source   |       ↓ 映像ソース
+---------|--------------------
+VCL      |       ↓ 符号化データ
+---------|--------------------
+NAL      |       ↓ スタートコードの付与, バストストリームへの変換
+---------|--------------------
+MPEG2-TS |       ↓ 
+
+```
+
+- RBSP (Raw Byte Sequence Payload)
+  - 圧縮済みの動画の生データ
+  - 長さは byte アライメント
+    - 長さが 8の倍数以外だったら、RBSP の末尾に RBSP_trailng_bits を付与し byte アラインを行う
+- RBSP_trailng_bits (RBSP の末尾に配置する詰め物)
+  - 先頭が 1 で、それ以降は 0 のビット列
+    - 7bit の隙間がある場合は、0b1000000 で埋める
+    - 4bit の隙間がある場合は、0b1000    で埋める
+    - 2bit の隙間がある場合は、0b10      で埋める
+    - 1bit の隙間がある場合は、0b1       で埋める
+- NAL Unit
+  - NAL Header + RBSP
+- NAL Header
+  - 長さは 1 byte
+  - nal_ref_idc (参照ピクチャとなるスライスが含まれているかどうか)
+  - nal_unit_type (NAL Unit の種類を示す識別子)
