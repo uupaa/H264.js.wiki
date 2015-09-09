@@ -56,6 +56,9 @@ Pack       | SH1 | PKH1 | Some Packets          | PKH2 | .... | ...
   
 ## H.264/AVC
 
+H.264/AVC の Spec は、[ITU-T](http://www.itu.int/rec/T-REC-H.264-201201-S) から pdf を無料でダウンロードできる。  
+ISO/IEC では同じものを有料で販売している。
+
 - VCL (Video Coding Layer)
   - ビデオ符号化レイヤ, 動画符号化を扱う、前段のシステム
 - NAL (Network Abstraction Layer)
@@ -86,6 +89,49 @@ MPEG2-TS |       ↓
 - NAL Unit
   - NAL Header + RBSP
 - NAL Header
-  - 長さは 1 byte
+  - 長さは 1 byte, 先頭が 0 で、
   - nal_ref_idc (参照ピクチャとなるスライスが含まれているかどうか)
-  - nal_unit_type (NAL Unit の種類を示す識別子)
+  - nal_unit_type (NAL Unit の type を示す識別子)
+
+    | nal_unit_type | Subject |
+    |---------------|-----------------------------------------|
+    | 0             | 未定義                                  |
+    | 1             | IDR 以外のピクチャの一部(スライス)        |
+    | 2             | データパーティショニングAで符号化されたスライス |
+    | 3             | データパーティショニングBで符号化されたスライス |
+    | 4             | データパーティショニングCで符号化されたスライス |
+    | 5             | IDR ピクチャ |
+    | 6             | SEI |
+    | 7             | SPS |
+    | 8             | PPS |
+    | 9             | AU デリミタ |
+    | 10            | End of Sequence |
+    | 11            | End of Stream   |
+    | 12            | Filler Data (フォーマットを整えるために挿入される詰め物。ダミーデータ) |
+    | 13            | SPS拡張, FRExt で使用 |
+    | 14 .. 18      | Reserved |
+    | 19            | 補助スライス, FRExt で使用 |
+    | 20 .. 23      | Reserved |
+    | 24 .. 31      | 未定義 |
+
+- IDR Picture (Instantaneous Decoding Refresh)
+  - 先頭の画像。アニメーションで言うところの Key Frame となる画像。それ単体で成立する画像を意味します
+- SPS (Sequence Parameter set)
+  - シーケンス全体のパラメタです。ヘッダ情報です
+  - 省略が可能です。省略されている場合は、それまでに現れた最後(latest)の SPS を流用します
+- PPS (Picture Parameter set)
+  - ピクチャ全体のパラメタです
+  - 省略が可能です。省略されている場合は、それまでに現れた最後(latest)の PPS を流用します
+- SEI (Supplemental Enhancement Information)
+  - VCL の符号化には必要がない付加情報です
+  - ユーザデータなども SEI に格納することができます
+- AU デリミタ (Access Unit Delimiter)
+  - アクセスユニットの先頭を示します
+  - アクセスユニットに含まれるスライスの種類が格納されています
+- End of Sequence
+  - シーケンスの終端を示します
+- End of Stream
+  - 映像/音声ストリーム全体の終端を示します
+- Filler Data
+  - データ量が少なすぎ、Spec を満たせない場合に挿入されるデータです
+
