@@ -53,7 +53,63 @@ Pack       | SH1 | PKH1 | Some Packets          | PKH2 | .... | ...
   - MPEG-1 においては、音声と映像にずれが発生した場合は、音声を基準にずれを修正します
   - これは人間が音のずれに対してより敏感なためです
 
-  
+
+## MPEG2-TS
+
+- MPEG-2 PS, MPEG-2 TS
+    - MPEG-2 PS はデータを自由に高速に読み込みができるメディア(DVD, HDD)用の規格です。
+      一方 MPEG-2 TS は、地上波や通信経路などエラーの検出が必要な環境を想定しています。
+      MPEG 2-TS には映像/音声以外の余計な情報が含まれるため、保存には向きません。
+      MPEG 2-TS は様々なフォーマットの映像を内包できる仕様です。MPEG2 以外にも、
+      H.264やAACなどをペイロードに格納することができます。
+
+- MPEG-2 TS
+    - MPEG-2 TS は 13818-1:2000 (ISO/IEC) または H.222.0 (ITU-T Rec) として規格化されています
+    - H.264 を扱うために拡張された MPEG-2 TS は 13818-1:2000 (E) として規格化されています
+
+- MPEG2-TS packet image
+    - TH: Transport stream Header
+    - PES: Packetized Elementary Stream (MPEG2 term)
+
+        ```
+           +----+---------------+----+---------------+----
+           | TH |      PES      | TH |     PES       | ...
+           +----+---------------+----+---------------+----
+
+            ~~~~~~~~~~~~~~~~~~~~ = MPEG-2 TS Packet
+        ```
+
+- MPEG-2 TS Packet (`Packet`)
+    - 規格では 188 bytes ( 4 bytes header + 184 bytes payload ) ですが、
+      192 bytes や 204 bytes に拡張され利用されている事があります。
+      多くの実装が 188 bytes 以外を読み込めるようになっています。
+      地デジにおける取り決めは http://www.arib.or.jp/english/html/overview/doc/2-STD-B31v1_7.pdf (P107)を参照のこと。
+
+- PSI/SI (13 bits)
+
+    ```
+    Program Specific Information / Service Information.
+    PID === 0x0000 -> `PAT` Program Association Table
+    PID === 0x0001 -> `CAT` Conditional Access Table
+    PID === 0x0002 ->       Transport Stream Description Table
+    PID === 0x0003 ->       IPMP Control Information Table
+    PID === 0x0004 -> Reserved
+              :
+    PID === 0x000F -> Reserved
+    PID === 0x0010 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `NIT` として使用
+    PID === 0x0011 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `SDT` として使用
+    PID === 0x0012 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `EIT` として使用
+    PID === 0x0014 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `TOT` として使用
+    PID === 0x0024 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `BIT` として使用
+              :
+    PID === 0x1FFE -> Network_PID or Program_map_PID or elementary_PID.
+    PID === 0x1FFF -> Null packet
+    ```
+
+- Channel, Progrem
+    - MPEG2 では Channel (番組) はProgram と呼ばれます
+
+
 ## H.264/AVC
 
 H.264/AVC の Spec は、[ITU-T](http://www.itu.int/rec/T-REC-H.264-201201-S) から pdf を無料でダウンロードできる。  
@@ -238,5 +294,6 @@ nal_unit( NumBytesInNALunit ) {                             Categories  Descript
 - GOP (Group of Picture), 15枚程度の画像群
 - SH (Sequence Header), 画像の開始点
 - MB (Macro Block), 4つの Y(輝度), 1つの Cb, 1つの Cr で構成される画素情報
+
 
 
