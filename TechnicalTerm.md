@@ -1,22 +1,32 @@
-## MPEG-1
+# MPEG-1
 
-- ES (Elementary Stream)
-  - エンコードされた Video や Audio データ
-- PTS (Presentation Time Stamp)
-  - コンテンツをいつ出力するかを指定したタイムスタンプ情報。映像と音声の同期のために必要となる
-  - STC が PTS の示す時刻になるとデコード結果を映像や音声として出力する
-  - 33bits
-- SCR (System Clock Reference)
-  - ストリーム上でのシステムクロック情報
-  - 33bits
-- DeMUX (Demultiplexer)
-  - 映像データと音声データを分離する
-- STC (System Time Clock)
-  - システム基準時刻。内部クロック
-- 90kHz
-  - MPEG-1のクロックはすべて90kHz単位。STC,SCR,PTS も90KHzを基礎単位とする時刻情報
-- STD (System Target Decoder)
-  - MPEG-1の仮想的なデコーダモデル
+## ES (Elementary Stream)
+エンコードされた Video や Audio データ
+
+## PTS (Presentation Time Stamp)
+
+- コンテンツをいつ出力するかを指定したタイムスタンプ情報。映像と音声の同期のために必要となる
+- STC が PTS の示す時刻になるとデコード結果を映像や音声として出力する
+- 33bits
+
+## SCR (System Clock Reference)
+
+- ストリーム上でのシステムクロック情報
+- 33bits
+
+## DeMUX (Demultiplexer)
+
+- 映像データと音声データを分離する
+
+## STC (System Time Clock)
+
+- システム基準時刻。内部クロック
+    - 90kHz
+        - MPEG-1のクロックはすべて90kHz単位。STC,SCR,PTS も90KHzを基礎単位とする時刻情報
+
+## STD (System Target Decoder)
+
+- MPEG-1の仮想的なデコーダモデル
 
 ```
          +----+----+
@@ -49,23 +59,27 @@ Pack       | SH1 | PKH1 | Some Packets          | PKH2 | .... | ...
   - 制御フラグ, 伝送レート, バッファ制御情報などが含まれます。可変長です
   - 0x000001BB で開始します。図3-10参照
 
-- LipSync
-  - MPEG-1 においては、音声と映像にずれが発生した場合は、音声を基準にずれを修正します
-  - これは人間が音のずれに対してより敏感なためです
+## LipSync
+
+- MPEG-1 においては、音声と映像にずれが発生した場合は、音声を基準にずれを修正します
+- これは人間が音のずれに対してより敏感なためです
 
 
-## MPEG2-TS
+# MPEG2-TS
 
-- MPEG-2 PS, MPEG-2 TS
-    - MPEG-2 PS はデータを自由に高速に読み込みができるメディア(DVD, HDD)用の規格です。
-      一方 MPEG-2 TS は、地上波や通信経路などエラーの検出が必要な環境を想定しています。
-      MPEG 2-TS には映像/音声以外の余計な情報が含まれるため、保存には向きません。
-      MPEG 2-TS は様々なフォーマットの映像を内包できる仕様です。MPEG2 以外にも、
-      H.264やAACなどをペイロードに格納することができます。
+## MPEG-2 PS
 
-- MPEG-2 TS
-    - MPEG-2 TS は 13818-1:2000 (ISO/IEC) または H.222.0 (ITU-T Rec) として規格化されています
-    - H.264 を扱うために拡張された MPEG-2 TS は 13818-1:2000 (E) として規格化されています
+MPEG-2 PS はデータを自由に高速に読み込みができるメディア(DVD, HDD)用の規格です。
+一方 MPEG-2 TS は、地上波や通信経路などエラーの検出が必要な環境を想定しています。
+
+## MPEG-2 TS
+
+MPEG 2-TS には映像/音声以外の余計な情報が含まれるため、保存には向きません。
+MPEG 2-TS は様々なフォーマットの映像を内包できる仕様です。MPEG2 以外にも、
+H.264やAACなどをペイロードに格納することができます。
+
+- MPEG-2 TS は 13818-1:2000 (ISO/IEC) または H.222.0 (ITU-T Rec) として規格化されています
+- H.264 を扱うために拡張された MPEG-2 TS は 13818-1:2000 (E) として規格化されています
 
 - MPEG2-TS packet image
     - TH: Transport stream Header
@@ -85,105 +99,122 @@ Pack       | SH1 | PKH1 | Some Packets          | PKH2 | .... | ...
       多くの実装が 188 bytes 以外を読み込めるようになっています。
       地デジにおける取り決めは http://www.arib.or.jp/english/html/overview/doc/2-STD-B31v1_7.pdf (P107)を参照のこと。
 
-    ```
-    payload_unit_start_indicator = 1
-    +-----------+------------------+--------------+
-    | HEADER(4) | pointer_field(1) | PAYLOAD(183) |
-    +-----------+------------------+--------------+
+```
+payload_unit_start_indicator = 1
++-----------+------------------+--------------+
+| HEADER(4) | pointer_field(1) | PAYLOAD(183) |
++-----------+------------------+--------------+
 
-    payload_unit_start_indicator = 0
-    +-----------+--------------+
-    | HEADER(4) | PAYLOAD(184) |
-    +-----------+--------------+
-    ```
+payload_unit_start_indicator = 0
++-----------+--------------+
+| HEADER(4) | PAYLOAD(184) |
++-----------+--------------+
+```
 
-- PSI/SI (13 bits)
+## PSI/SI (13 bits)
 
-    ```
-    Program Specific Information / Service Information.
-    PID === 0x0000 -> `PAT` Program Association Table
-    PID === 0x0001 -> `CAT` Conditional Access Table
-    PID === 0x0002 ->       Transport Stream Description Table
-    PID === 0x0003 ->       IPMP Control Information Table
-    PID === 0x0004 -> Reserved
-              :
-    PID === 0x000F -> Reserved
-    PID === 0x0010 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `NIT` として使用
-    PID === 0x0011 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `SDT` として使用
-    PID === 0x0012 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `EIT` として使用
-    PID === 0x0014 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `TOT` として使用
-    PID === 0x0024 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `BIT` として使用
-              :
-    PID === 0x1FFE -> Network_PID or Program_map_PID or elementary_PID.
-    PID === 0x1FFF -> Null packet
-    ```
+```
+Program Specific Information / Service Information.
+PID === 0x0000 -> `PAT` Program Association Table
+PID === 0x0001 -> `CAT` Conditional Access Table
+PID === 0x0002 ->       Transport Stream Description Table
+PID === 0x0003 ->       IPMP Control Information Table
+PID === 0x0004 -> Reserved
+          :
+PID === 0x000F -> Reserved
+PID === 0x0010 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `NIT` として使用
+PID === 0x0011 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `SDT` として使用
+PID === 0x0012 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `EIT` として使用
+PID === 0x0014 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `TOT` として使用
+PID === 0x0024 -> Network_PID or Program_map_PID or elementary_PID. PSI/SI では `BIT` として使用
+          :
+PID === 0x1FFE -> Network_PID or Program_map_PID or elementary_PID.
+PID === 0x1FFF -> Null packet
+```
 
-- Channel, Progrem
-    - MPEG2 では Channel (番組) はProgram と呼ばれます
+## Channel
 
-- payload_unit_start_indicator
+- MPEG2 では Channel (番組) はProgram と呼ばれます
 
-    > The payload_unit_start_indicator is a 1-bit flag which has normative
-    > meaning for Transport Stream packets that carry PES packets (refer to 2.4.3.6)
-    > or PSI data (refer to 2.4.4).
-    >
-    > When the payload of the Transport Stream packet contains PES packet data,
-    > the payload_unit_start_indicator has the following significance:
-    > a '1' indicates that the payload of this Transport Stream packet will
-    > commence with the first byte of a PES packet and a '0' indicates
-    > no PES packet shall start in this Transport Stream packet.
-    >
-    >     Payload が PES パケットデータを含んでいる場合は、
-    >     payload_unit_start_indicator は以下のように解釈されます。
-    >
-    >     - 1なら、ペイロードに PES パケットの先頭が含まれています。
-    >     - 0なら、ペイロードに PES パケットの先頭は含まれていません。
-    >
-    > If the payload_unit_start_indicator is set to '1',
-    > then one and only one PES packet starts in this Transport Stream packet.
-    > This also applies to private streams of stream_type 6 (refer to Table 2-34).
-    >
-    > When the payload of the Transport Stream packet contains PSI data,
-    > the payload_unit_start_indicator has the following significance:
-    >
-    >     Payload が PSI データを含んでいる場合は、
-    >     payload_unit_start_indicator は以下のように解釈されます。
-    >
-    >     - PSIセクションの最初の1バイトを含んでいる場合は、1になります。
-    >       この場合は、パケットのヘッダとペイロードの間に pointer_field (1byte)が挿入されます
-    >
-    >       ```
-    >       | header(4byte) | pointer_field(1byte) | payload (183byte) |
-    >       ```
-    >
-    >     - PSIセクションの最初の1バイトを含んでいない場合は、0になります。
-    >       この場合は、パケットのヘッダとペイロードの間に pointer_field (1byte)が挿入されません
-    >
-    >       ```
-    >       | header(4byte) | payload (184byte) |
-    >       ```
-    >
-    > if the Transport Stream packet carries the first byte of a PSI section,
-    > the payload_unit_start_indicator value shall be '1',
-    > indicating that the first byte of the payload of this Transport Stream packet carries the pointer_field.
-    > If the Transport Stream packet does not carry the first byte of a PSI section,
-    > the payload_unit_start_indicator value shall be '0',
-    > indicating that there is no pointer_field in the payload.
-    > Refer to 2.4.4.1 and 2.4.4.2.
-    > This also applies to private streams of stream_type 5 (refer to Table 2-34).
+## payload_unit_start_indicator
+
+> The payload_unit_start_indicator is a 1-bit flag which has normative
+> meaning for Transport Stream packets that carry PES packets (refer to 2.4.3.6)
+> or PSI data (refer to 2.4.4).
+>
+> When the payload of the Transport Stream packet contains PES packet data,
+> the payload_unit_start_indicator has the following significance:
+> a '1' indicates that the payload of this Transport Stream packet will
+> commence with the first byte of a PES packet and a '0' indicates
+> no PES packet shall start in this Transport Stream packet.
+>
+>     Payload が PES パケットデータを含んでいる場合は、
+>     payload_unit_start_indicator は以下のように解釈されます。
+>
+>     - 1なら、ペイロードに PES パケットの先頭が含まれています。
+>     - 0なら、ペイロードに PES パケットの先頭は含まれていません。
+>
+> If the payload_unit_start_indicator is set to '1',
+> then one and only one PES packet starts in this Transport Stream packet.
+> This also applies to private streams of stream_type 6 (refer to Table 2-34).
+>
+> When the payload of the Transport Stream packet contains PSI data,
+> the payload_unit_start_indicator has the following significance:
+>
+>     Payload が PSI データを含んでいる場合は、
+>     payload_unit_start_indicator は以下のように解釈されます。
+>
+>     - PSIセクションの最初の1バイトを含んでいる場合は、1になります。
+>       この場合は、パケットのヘッダとペイロードの間に pointer_field (1byte)が挿入されます
+>
+>       ```
+>       | header(4byte) | pointer_field(1byte) | payload (183byte) |
+>       ```
+>
+>     - PSIセクションの最初の1バイトを含んでいない場合は、0になります。
+>       この場合は、パケットのヘッダとペイロードの間に pointer_field (1byte)が挿入されません
+>
+>       ```
+>       | header(4byte) | payload (184byte) |
+>       ```
+>
+> if the Transport Stream packet carries the first byte of a PSI section,
+> the payload_unit_start_indicator value shall be '1',
+> indicating that the first byte of the payload of this Transport Stream packet carries the pointer_field.
+> If the Transport Stream packet does not carry the first byte of a PSI section,
+> the payload_unit_start_indicator value shall be '0',
+> indicating that there is no pointer_field in the payload.
+> Refer to 2.4.4.1 and 2.4.4.2.
+> This also applies to private streams of stream_type 5 (refer to Table 2-34).
+
+ADRESS  0  1  2  3  4  5  6  7  8  9  A  B  C  D  E  F
+------ -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+000000 47 40 00 10 00 00 b0 0d 00 01 c1 00 00 00 01 ef
+000010 ff 36 90 e2 3d ff ff ff ff ff ff ff ff ff ff ff
+000020 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+000030 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+000040 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+000050 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+000060 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+000070 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+000080 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+000090 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+0000a0 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+0000b0 ff ff ff ff ff ff ff ff ff ff ff ff
 
 
 
-## H.264/AVC
+# H.264/AVC
 
 H.264/AVC の Spec は、[ITU-T](http://www.itu.int/rec/T-REC-H.264-201201-S) から pdf を無料でダウンロードできる。  
 ISO/IEC では同じものを有料で販売している。
 
-- VCL (Video Coding Layer)
-  - ビデオ符号化レイヤ, 動画符号化を扱う、前段のシステム
-- NAL (Network Abstraction Layer)
-  - 符号化した情報を伝送/蓄積を行う次段のシステム
+## VCL (Video Coding Layer)
+ビデオ符号化レイヤ, 動画符号化を扱う、前段のシステム
 
+## NAL (Network Abstraction Layer)
+
+符号化した情報を伝送/蓄積を行う次段のシステム
 
 ```
 Source   |       ↓ 映像ソース
@@ -196,25 +227,31 @@ MPEG2-TS |       ↓
 
 ```
 
+## RBSP
+Raw Byte Sequence Payload
 
-
-
-- RBSP (Raw Byte Sequence Payload)
-  - 圧縮済みの動画の生データ
-  - 長さは byte アライメント
+- 圧縮済みの動画の生データ
+- 長さは byte アライメント
     - 長さが 8の倍数以外だったら、RBSP の末尾に RBSP_trailng_bits を付与し byte アラインを行う
-- RBSP_trailng_bits (RBSP の末尾に配置する詰め物)
-  - 先頭が 1 で、それ以降は 0 のビット列
+
+## RBSP_trailng_bits
+
+RBSP の末尾に配置する詰め物です。
+
+- 先頭が 1 で、それ以降は 0 のビット列
     - 7bit の隙間がある場合は、0b1000000 で埋める
     - 4bit の隙間がある場合は、0b1000    で埋める
     - 2bit の隙間がある場合は、0b10      で埋める
     - 1bit の隙間がある場合は、0b1       で埋める
-- NAL Unit
-  - NAL Header + RBSP
-- NAL Header
-  - 長さは 1 byte, 先頭が 0 で、
-  - nal_ref_idc (参照ピクチャとなるスライスが含まれているかどうか)
-  - nal_unit_type (NAL Unit の type を示す識別子)
+
+## NAL Unit
+- NAL Header + RBSP
+
+## NAL Header
+
+- 長さは 1 byte, 先頭が 0 で、
+- nal_ref_idc (参照ピクチャとなるスライスが含まれているかどうか)
+- nal_unit_type (NAL Unit の type を示す識別子)
 
     | nal_unit_type | Subject |
     |---------------|-----------------------------------------|
@@ -237,30 +274,49 @@ MPEG2-TS |       ↓
     | 20 .. 23      | Reserved |
     | 24 .. 31      | 未定義 |
 
-- IDR Picture (Instantaneous Decoding Refresh)
-  - 先頭の画像。アニメーションで言うところの Key Frame となる画像。それ単体で成立する画像を意味します
-- SPS (Sequence Parameter set)
-  - シーケンス全体のパラメタです。ヘッダ情報です
-  - 省略が可能です。省略されている場合は、それまでに現れた最後(latest)の SPS を流用します
-- PPS (Picture Parameter set)
-  - ピクチャ全体のパラメタです
-  - 省略が可能です。省略されている場合は、それまでに現れた最後(latest)の PPS を流用します
-- SEI (Supplemental Enhancement Information)
-  - VCL の符号化には必要がない付加情報です
-  - ユーザデータなども SEI に格納することができます
-- AU デリミタ (Access Unit Delimiter)
-  - アクセスユニットの先頭を示します
-  - アクセスユニットに含まれるスライスの種類が格納されています
-- End of Sequence
-  - シーケンスの終端を示します
-- End of Stream
-  - 映像/音声ストリーム全体の終端を示します
-- Filler Data
-  - データ量が少なすぎて規格の仕様を満たせない場合に挿入される無意味なデータです
-- VCL NAL ユニットと 非VCL NAL ユニット
-  - VCL NAL ユニットとは、nal_unit_type が 1 〜 5 のもので、VCL で生成された NAL ユニットを意味します
-  - 非VCL NAL ユニットとは、SPS や PPS の事で、nal_unit_type が 6以上のものを意味します
-- シーケンス
+## IDR Picture
+Instantaneous Decoding Refresh
+
+- 先頭の画像。アニメーションで言うところの Key Frame となる画像。それ単体で成立する画像を意味します
+
+## SPS
+Sequence Parameter set
+
+- シーケンス全体のパラメタです。ヘッダ情報です
+- 省略が可能です。省略されている場合は、それまでに現れた最後(latest)の SPS を流用します
+
+## PPS
+Picture Parameter set
+
+- ピクチャ全体のパラメタです
+- 省略が可能です。省略されている場合は、それまでに現れた最後(latest)の PPS を流用します
+
+## SEI
+Supplemental Enhancement Information
+
+- VCL の符号化には必要がない付加情報です
+- ユーザデータなども SEI に格納することができます
+
+## AU デリミタ
+Access Unit Delimiter
+
+- アクセスユニットの先頭を示します
+- アクセスユニットに含まれるスライスの種類が格納されています
+
+## End of Sequence
+シーケンスの終端を示します
+
+## End of Stream
+映像/音声ストリーム全体の終端を示します
+
+## Filler Data
+データ量が少なすぎて規格の仕様を満たせない場合に挿入される無意味なデータです
+
+## VCL NAL ユニットと 非VCL NAL ユニット
+- VCL NAL ユニットとは、nal_unit_type が 1 〜 5 のもので、VCL で生成された NAL ユニットを意味します
+- 非VCL NAL ユニットとは、SPS や PPS の事で、nal_unit_type が 6以上のものを意味します
+
+## シーケンス
 
 ### NAL Unit
 
@@ -358,6 +414,7 @@ nal_unit( NumBytesInNALunit ) {                             Categories  Descript
 - GOP (Group of Picture), 15枚程度の画像群
 - SH (Sequence Header), 画像の開始点
 - MB (Macro Block), 4つの Y(輝度), 1つの Cb, 1つの Cr で構成される画素情報
+
 
 
 
