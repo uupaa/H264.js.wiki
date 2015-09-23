@@ -402,5 +402,10 @@ nal_unit( NumBytesInNALunit ) {                             Categories  Descript
 
 
 
+##
 
+### CRC32/MPEG2
 
+MPEG2 の CRC32 は、CRC32/MPEG2 と呼ばれ、通常の CRC32 とは計算式と初期値が異なる。
+
+http://reveng.sourceforge.net/crc-catalogue/all.htm#crc.cat.crc-32-mpeg-2
