@@ -1,7 +1,7 @@
 Welcome to the H264.js wiki!
 
 この Wiki には、MPEG-2 TS から H.264 (MP4) を作成し、AAC についても知りたい方にとって知りたい情報が詰まっているかもしれません。
-あまり整理できていない箇所がありますが、ご容赦ください。
+あまり整理できていない箇所がありますが、後でやります。
 
 実際に動作するコードが知りたい方は、以下のリポジトリも参照してください。
 
@@ -19,3 +19,24 @@ Welcome to the H264.js wiki!
 - MPEG2-TS
   - [wiki](https://github.com/uupaa/MPEG2TS.js/wiki)
   - https://github.com/uupaa/MPEG2TS.js/tree/master/lib
+- AAC
+  - [wiki](https://github.com/uupaa/AAC.js/wiki)
+  - https://github.com/uupaa/AAC.js/tree/master/lib
+- AAC Profile
+  - https://github.com/uupaa/AACProfile.js/blob/master/lib/AACProfile.js
+- M3U8
+  - [wiki](https://github.com/uupaa/M3U8.js/wiki)
+  - https://github.com/uupaa/M3U8.js/blob/master/lib/M3U8.js
+  - https://github.com/uupaa/M3U8Spooler.js/blob/master/lib/M3U8Segment.js
+  - https://github.com/uupaa/M3U8Spooler.js/blob/master/lib/M3U8Spooler.js
+- Binary functions
+  - https://github.com/uupaa/Bit.js/wiki/Bit
+  - https://github.com/uupaa/TypedArray.js/wiki
+  - https://github.com/uupaa/ExpGolomb.js/wiki
+  - https://github.com/uupaa/HexDump.js/wiki
+- Hash functions
+  - MD5, SHA1, HMAC, Adler32, XXHash, MurMyr, CRC
+  - https://github.com/uupaa/Hash.js/wiki
+- Tools
+  - [hlsdump](https://github.com/uupaa/hlsdump)
+  - [ts2aac](https://github.com/uupaa/ts2aac.js)
