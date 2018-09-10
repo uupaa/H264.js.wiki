@@ -10,5 +10,6 @@
   - [NALUnit](NALUnit)
   - [PPS](PPS)
   - [SPS](SPS)
+  - [SEI](SEI)
 - [Example](Example)
   - [MPEG-2 TS/AVC](Example#mpeg2-tsavc)
