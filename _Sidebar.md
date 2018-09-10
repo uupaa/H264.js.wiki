@@ -6,5 +6,6 @@
   - [MPEG-2 TS](TechnicalTerm#mpeg2-ts)
   - [H.264/AVC](TechnicalTerm#h264avc)
   - [MP4Box](MP4Box)
+  - [IDR](IDR)
 - [Example](Example)
   - [MPEG-2 TS/AVC](Example#mpeg2-tsavc)
