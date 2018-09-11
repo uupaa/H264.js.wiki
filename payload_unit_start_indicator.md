@@ -1,4 +1,4 @@
-## payload_unit_start_indicator
+このエントリでは、PES パケットの、 payload_unit_start_indicator について説明しています。
 
 > The payload_unit_start_indicator is a 1-bit flag which has normative
 > meaning for Transport Stream packets that carry PES packets (refer to 2.4.3.6)
