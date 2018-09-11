@@ -1,4 +1,3 @@
-# EBSP, RBSP, SODB
 
 SODB, RBSP, EBSP の関係は以下の図のようになります。
 
