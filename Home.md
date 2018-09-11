@@ -41,3 +41,32 @@ Welcome to the H264.js wiki!
 - Tools
   - [hlsdump](https://github.com/uupaa/hlsdump)
   - [ts2aac](https://github.com/uupaa/ts2aac.js)
+
+# Link
+
+- H.264
+    - [FLV  format for H.264](http://docslide.us/documents/flv-for-h264.html)
+    - [JavaScriptでMP4の動画からAACを抽出してみた](http://hujimi.seesaa.net/article/239922100.html)
+        - github https://github.com/ukyo/mp4.js/tree/master/src
+    - [H.264 データ構造, NALUnit, RBSPの解説](http://wikiwiki.jp/redstrange/?H.264)
+    - [JCODEC Muxing h264 (avc) into mp4](http://jcodec.org/guide/avcmp4mux.html)
+    - github https://github.com/jcodec/jcodec
+    - [H.264/AVC(NAL)](http://up-cat.net/H%252E264%252FAVC%2528NAL%2529.html)
+        - H.264/AVC(NAL) について概要が書かれています
+    - http://wikiwiki.jp/redstrange/?H.264
+    - [MPEG-4の基礎5 - ISO 14496-10 (ビデオ) -AVC　ageha was here](http://agehatype0.blog50.fc2.com/blog-entry-3.html)
+        - 2007年時点における ffmpeg 以外のコーデックについて情報が書かれている
+        - ffmpeg で生成する H.264 の raw data を mp4box で mp4 コンテナに変換可能な事が書かれている
+    - gpac/MP4Box の muxer 部分のコード
+        - https://github.com/gpac/gpac/blob/master/src/isomedia/stbl_write.c
+    - Encapsulation of Opus in ISO Base Media File Format
+        - https://www.opus-codec.org/docs/opus_in_isobmff.html
+    - L-SMASH の muxer
+        - https://github.com/l-smash/l-smash/blob/master/cli/muxer.c
+    - mdat の入れ替え
+        - https://github.com/kanongil/node-faststart/blob/master/faststart.js
+    - Bento4 の muxer
+        - https://github.com/axiomatic-systems/Bento4/blob/master/Source/C%2B%2B/Apps/Mp4Mux/Mp4Mux.cpp
+- MPEG-2 TS
+    - PTS/DTS/PCR
+        - http://comments.gmane.org/gmane.comp.video.ffmpeg.libav.user/8863
