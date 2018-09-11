@@ -24,7 +24,7 @@
 - [MPEG-4 AVC/H264]()
   - NALUnit
     - [nal_unit_type](nal_unit_type)
-  - [圧縮データの階層構造](圧縮データの階層構造)
+  - [圧縮されたピクチャデータの階層構造](MPEG-4-圧縮されたピクチャデータの階層構造)
 - [AAC](AAC)
 - [Example](Example)
   - [MPEG-2 TS/AVC](Example#mpeg2-tsavc)
