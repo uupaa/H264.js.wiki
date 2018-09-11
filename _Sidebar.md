@@ -15,11 +15,10 @@
   - [SPS(function)](SPS)
   - [SEI(function)](SEI)
 
-- [MPEG-2 System](MPEG-2-System)
+- [MPEG-2](MPEG-2)
+  - [MPEG-2 System](MPEG-2-System)
   - [MPEG-2 TS](MPEG-2-TS)
-    - TH
-    - PES
-      - [payload_unit_start_indicator](payload_unit_start_indicator)
+  - [payload_unit_start_indicator](payload_unit_start_indicator)
   - [CRC32/MPEG2](CRC32-MPEG2)
 - [MPEG-4 AVC/H264]()
   - NALUnit
