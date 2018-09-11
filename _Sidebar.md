@@ -21,8 +21,8 @@
   - [payload_unit_start_indicator](payload_unit_start_indicator)
   - [CRC32/MPEG2](CRC32-MPEG2)
 - [MPEG-4 AVC/H264](MPEG-4-AVC-H264)
-  - NALUnit
-    - [nal_unit_type](nal_unit_type)
+  - [NALUnit](MPEG-4-AVC-H264#NALUnit)
+  - [nal_unit_type](nal_unit_type)
   - [圧縮されたピクチャデータの階層構造](MPEG-4-圧縮されたピクチャデータの階層構造)
 - [MP4](MP4)
   - [Sample, Chunk](MP4-Sample,-Chunk,-Table)
