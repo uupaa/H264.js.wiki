@@ -1,9 +1,9 @@
-- MPEG-2 AAC (ISO/IEC 13818-7)
+- `MPEG-2 AAC` (ISO/IEC 13818-7)
     - 日本の地デジで採用されているAACはこちらの方式です
-- MPEG-4 AAC (ISO/IEC 14496-3)(JIS X 4332-3)
-    - MPEG-2 AAC の後継規格です。中身はほぼ同じ物なのですがライセンス料金に差があるとの事です
-- ADTS
-    - MPEG-2 AAC や MPEG-4 AAC で利用されるコンテナフォーマットの1つです
+- `MPEG-4 AAC` (ISO/IEC 14496-3)(JIS X 4332-3)
+    - MPEG-2 AAC の後継規格です。中身はほぼ同じ物なのですがライセンス料金が発生します
+- `ADTS`
+    - `MPEG-2 AAC` や `MPEG-4 AAC` で利用されるコンテナフォーマットの1つです
     - `| ADTS ヘッダ + AAC Data |` フォーマットで構成されます
     - ADTD ヘッダは 7 byte の CRC 無し版と、 9 byte の CRC 有り版があります
     - in MPEG-TS System
@@ -55,16 +55,16 @@
         - `101`   5 ch - (Front: left, center, right)(Rear: left, right)
         - `110` 5.1 ch - (Front: left, center, right)(Rear: left, right, subwoofer)
         - `111` 7.1 ch - (Front: left, center, right)(Side: left, right)(Rear: left, right, subwoofer)
-- ATDS AAC
+- `ATDS AAC`
     - ATDS ヘッダを付与した AAC データの事です
-- RAW AAC
+- `RAW AAC`
     - ADTS ヘッダの付いていない 生のAAC データの事です
     - MPEG-2 AAC や MPEG-4 AAC の生データ部分に相当します
     - 拡張子は`.aac` です
     - 一般的な動画プレイヤーでは再生できないため、通常は `mp4` や `m4a` ファイル形式に変換します
-- HE-AAC (MPEG-4 AAC Version 3)
+- `HE-AAC` (MPEG-4 AAC Version 3)
     - SBR を追加し、低ビットレートにおける音質を改善した AAC の上位規格です
-        - HE-AAC v1 と HE-AAC v2 があります
-    - 従来の MPEG-4 AAC は対比上 AAC-LC(Low Complexity) と呼ばれます
+        - `HE-AAC v1` と `HE-AAC v2` があります
+    - 従来の MPEG-4 AAC は対比上 `AAC-LC`(Low Complexity) と呼ばれます
     - およそ半分ほどのビットレートで AAC-LC と同等の音質を実現しています
     - AAC-LC しか対応していない従来のプレイヤーは SBR 部分を無視して再生できるため、後方互換性があります
