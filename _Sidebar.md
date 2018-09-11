@@ -14,8 +14,8 @@
   - [PPS(function)](PPS)
   - [SPS(function)](SPS)
   - [SEI(function)](SEI)
-- [MPEG-2 TS](MPEG-2 TS)
-- [MPEG-2 System](MPEG-2 System)
+- [MPEG-2 TS](MPEG-2-TS)
+- [MPEG-2 System](MPEG-2-System)
 - PES
   - [payload_unit_start_indicator](payload_unit_start_indicator)
 - [Example](Example)
