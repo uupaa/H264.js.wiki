@@ -2,7 +2,6 @@
 
 - [API Spec](./H264)
 - [MPEG-2](MPEG-2)
-  - [MPEG-2 System](MPEG-2-System)
   - [MPEG-2 TS](MPEG-2-TS)
   - [payload_unit_start_indicator](payload_unit_start_indicator)
   - [CRC32/MPEG2](CRC32-MPEG2)
