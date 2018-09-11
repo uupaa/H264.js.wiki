@@ -1,4 +1,4 @@
-本エントリでは以下のテーマについて説明を試みています。
+本エントリでは以下のテーマについて説明しています。
 
 - MP4 Basic file structure (MP4 における基本的なファイル構造)
 - Compatibility (QuickTime との互換性)
@@ -82,7 +82,7 @@ mp4: {
 
 > via ISO/IEC 14496-12
 
-- **Bold** の Box は必須です
+- box 名は固定で4文字です。box 名の後ろに `!` が付いている box は省略不能、つまり必須のboxです。
     - `moof/mfhd` や `mfra/mfro`, `meta/hdlr` は必須のBoxとなっていますが、上位のコンテナ(`moof`, `mfra`, `meta`)が不要な場合はそれらも必要ありません
 - 1つのmp4に何度も登場するBoxがあるため、Boxの解釈はtypeだけを見て判断せず、親Box(コンテナ)を見て解釈する必要があります(コンテキスト依存)
     - `hdlr`, `dinf`, `dref` などは、1つのmp4に複数回登場する可能性があります
@@ -94,37 +94,37 @@ mp4: {
 
 | Lv1       | Lv2       | Lv3       | Lv4       | Lv5       | Lv6       | Lv7       | Lv8       | Spec                      |
 |-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|---------------------------|
-| **ftyp**  |           |           |           |           |           |           |           | 4.3       file type and compatibility |
+| ftyp !    |           |           |           |           |           |           |           | 4.3       file type and compatibility |
 | pdin      |           |           |           |           |           |           |           | 8.1.3     progressive download information |
-| **moov**  |           |           |           |           |           |           |           | 8.2.1     container for all the metadata |
-|           | **mvhd**  |           |           |           |           |           |           | 8.2.2     movie header, overall declarations |
-|           | **trak**  |           |           |           |           |           |           | 8.3.1     container for an individual track or stream |
-|           |           | **tkhd**  |           |           |           |           |           | 8.3.2     track header, overall information about the track |
+| moov !    |           |           |           |           |           |           |           | 8.2.1     container for all the metadata |
+|           | mvhd !    |           |           |           |           |           |           | 8.2.2     movie header, overall declarations |
+|           | trak !    |           |           |           |           |           |           | 8.3.1     container for an individual track or stream |
+|           |           | tkhd !    |           |           |           |           |           | 8.3.2     track header, overall information about the track |
 |           |           | tref      |           |           |           |           |           | 8.3.3     track reference container |
 |           |           | trgr      |           |           |           |           |           | 8.3.4     track grouping indication |
-|           |           | **edts**  |           |           |           |           |           | 8.6.4 :exclamation:    edit list container |
-|           |           |           | **elst**  |           |           |           |           | 8.6.6  :exclamation:    an edit list |
-|           |           | **mdia**  |           |           |           |           |           | 8.4       container for the media information in a track |
-|           |           |           | **mdhd**  |           |           |           |           | 8.4.2     media header, overall information about the media |
-|           |           |           | **hdlr**  |           |           |           |           | 8.4.3     handler, declares the media (handler) type |
-|           |           |           | **minf**  |           |           |           |           | 8.4.4     media information container |
+|           |           | edts !    |           |           |           |           |           | 8.6.4 :exclamation:    edit list container |
+|           |           |           | elst !    |           |           |           |           | 8.6.6  :exclamation:    an edit list |
+|           |           | mdia !    |           |           |           |           |           | 8.4       container for the media information in a track |
+|           |           |           | mdhd !    |           |           |           |           | 8.4.2     media header, overall information about the media |
+|           |           |           | hdlr !    |           |           |           |           | 8.4.3     handler, declares the media (handler) type |
+|           |           |           | minf !    |           |           |           |           | 8.4.4     media information container |
 |           |           |           |           | vmhd      |           |           |           | 8.4.5.2   video media header, overall information (video track only) |
 |           |           |           |           | smhd      |           |           |           | 8.4.5.3   sound media header, overall information (sound track only) |
 |           |           |           |           | hmhd      |           |           |           | 8.4.5.4   hint media header, overall information (hint track only) |
 |           |           |           |           | nmhd      |           |           |           | 8.4.5.5   Null media header, overall information (some tracks only) |
-|           |           |           |           | **dinf**  |           |           |           | 8.5       data information box, container |
-|           |           |           |           |           | **dref**  |           |           | 8.7.2     data reference box, declares source(s) of media data in track |
-|           |           |           |           | **stbl**  |           |           |           | 8.5       sample table box, container for the time/space map |
-|           |           |           |           |           | **stsd**  |           |           | 8.5.2     sample descriptions (codec types, initialization etc.) |
-|           |           |           |           |           |           | **avc1**  |           | ISO/IEC 14496-15 AVC file format |
-|           |           |           |           |           |           |           | **avcC**  | ISO/IEC 14496-15 AVC file format |
-|           |           |           |           |           | **stts**  |           |           | 8.6.1.2   (decoding) time-to-sample |
+|           |           |           |           | dinf !    |           |           |           | 8.5       data information box, container |
+|           |           |           |           |           | dref !    |           |           | 8.7.2     data reference box, declares source(s) of media data in track |
+|           |           |           |           | stbl !    |           |           |           | 8.5       sample table box, container for the time/space map |
+|           |           |           |           |           | stsd !    |           |           | 8.5.2     sample descriptions (codec types, initialization etc.) |
+|           |           |           |           |           |           | avc1 !    |           | ISO/IEC 14496-15 AVC file format |
+|           |           |           |           |           |           |           | avcC !    | ISO/IEC 14496-15 AVC file format |
+|           |           |           |           |           | stts !    |           |           | 8.6.1.2   (decoding) time-to-sample |
 |           |           |           |           |           | ctts      |           |           | 8.6.1.3   (composition) time to sample |
 |           |           |           |           |           | cslg      |           |           | 8.6.1.4   composition to decode timeline mapping |
-|           |           |           |           |           | **stsc**  |           |           | 8.7.4     sample-to-chunk, partial data-offset information |
+|           |           |           |           |           | stsc !    |           |           | 8.7.4     sample-to-chunk, partial data-offset information |
 |           |           |           |           |           | stsz      |           |           | 8.7.3.2   sample sizes (framing) |
 |           |           |           |           |           | stz2      |           |           | 8.7.3.3   compact sample sizes (framing) |
-|           |           |           |           |           | **stco**  |           |           | 8.7.5     chunk offset, partial data-offset information |
+|           |           |           |           |           | stco !    |           |           | 8.7.5     chunk offset, partial data-offset information |
 |           |           |           |           |           | co64      |           |           | 8.7.5     64-bit chunk offset |
 |           |           |           |           |           | stss      |           |           | 8.6.2     sync sample table |
 |           |           |           |           |           | stsh      |           |           | 8.6.3     shadow sync sample table |
@@ -136,16 +136,16 @@ mp4: {
 |           |           |           |           |           | subs      |           |           | 8.7.7     sub-sample information |
 |           |           |           |           |           | saiz      |           |           | 8.7.8     sample auxiliary information sizes |
 |           |           |           |           |           | saio      |           |           | 8.7.9     sample auxiliary information offsets |
-|           | *udta*    | *udta*    |           |           |           |           |           | 8.10.1    user-data |
+|           | udta !    | udta !    |           |           |           |           |           | 8.10.1    user-data |
 |           |           |           | meta      |           |           |           |           | QuickTime File Format Specification |
 |           |           |           | hdlr      |           |           |           |           | QuickTime File Format Specification |
 |           |           |           | ilst      |           |           |           |           | QuickTime File Format Specification |
 |           | mvex      |           |           |           |           |           |           | 8.8.1     movie extends box |
 |           |           | mehd      |           |           |           |           |           | 8.8.2     movie extends header box |
-|           |           | **trex**  |           |           |           |           |           | 8.8.3     track extends defaults |
+|           |           | trex !    |           |           |           |           |           | 8.8.3     track extends defaults |
 |           |           | leva      |           |           |           |           |           | 8.8.13    level assignment |
 | moof      |           |           |           |           |           |           |           | 8.8.4     movie fragment |
-|           | **mfhd**  |           |           |           |           |           |           | 8.8.5     movie fragment header |
+|           | mfhd !    |           |           |           |           |           |           | 8.8.5     movie fragment header |
 |           | traf      |           |           |           |           |           |           | 8.8.6     track fragment |
 |           |           | tfhd      |           |           |           |           |           | 8.8.7     track fragment header |
 |           |           | trun      |           |           |           |           |           | 8.8.8     track fragment run |
@@ -157,7 +157,7 @@ mp4: {
 |           |           | tfdt      |           |           |           |           |           | 8.8.12    track fragment decode time |
 | mfra      |           |           |           |           |           |           |           | 8.8.9     movie fragment random access |
 |           | tfra      |           |           |           |           |           |           | 8.8.10    track fragment random access |
-|           | **mfro**  |           |           |           |           |           |           | 8.8.11    movie fragment random access offset |
+|           | mfro !    |           |           |           |           |           |           | 8.8.11    movie fragment random access offset |
 | mdat      |           |           |           |           |           |           |           | 8.2.2     media data container |
 | free      |           |           |           |           |           |           |           | 8.1.2     free space |
 | skip      |           |           |           |           |           |           |           | 8.1.2     free space |
@@ -168,7 +168,7 @@ mp4: {
 |           |           |           |           | stri      |           |           |           | 8.14.4    sub track information box |
 |           |           |           |           | strd      |           |           |           | 8.14.5    sub track definition box |
 | meta      |           |           |           |           |           |           |           | 8.11.1    metadata |
-|           | **hdlr**  |           |           |           |           |           |           | 8.4.3     handler, declares the metadata (handler) type |
+|           | hdlr !    |           |           |           |           |           |           | 8.4.3     handler, declares the metadata (handler) type |
 |           | dinf      |           |           |           |           |           |           | 8.5       data information box, container |
 |           |           | dref      |           |           |           |           |           | 8.7.2     data reference box, declares source(s) of metadata items |
 |           | iloc      |           |           |           |           |           |           | 8.11.3    item location |
@@ -705,4 +705,5 @@ avcC: {
 - http://wikiwiki.jp/redstrange/?H.264
 - http://www.mpeg.co.jp/libraries/mpeg_labo/winPC_26.html
 - https://codesequoia.wordpress.com/2009/10/18/h-264-stream-structure/
+
 
