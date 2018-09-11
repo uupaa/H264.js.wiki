@@ -39,7 +39,7 @@ MPEG-4 はその成り立ちから、MPEG-2 や MPEG-1 で定義された用語�
   - 映像データではないメタデータ(補助的な情報)です。AUD, SPS, PPS, SEI などが Non-VCL-NALUnit に該当します
   - `nal_unit_type` の値が 6以上になります
 
-- `NALUnit` (Network Abstraction Layer Unit)
+- `NALUnit` (Network Abstraction Layer Unit) <a name="NALUnit"></a>
   - NALUnit はAVC の世界におけるデータの基本的な単位で `NALHeader` と `RBSP` で構成されます
     - `NALUnit` = `NALUnitHeader` + `EBSP`
   - NALUnit はバイト単位でアライメントされています
