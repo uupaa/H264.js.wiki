@@ -49,3 +49,16 @@
 > Refer to 2.4.4.1 and 2.4.4.2.
 > This also applies to private streams of stream_type 5 (refer to Table 2-34).
 
+```
+payload_unit_start_indicator = 1 の場合はこのような構成になります
++-------+------------------+--------------+
+| TH(4) | pointer_field(1) | PAYLOAD(183) |
++-------+------------------+--------------+
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ = PES
+
+payload_unit_start_indicator = 0 の場合はこのような構成になります
++-------+--------------+
+| TH(4) | PAYLOAD(184) |
++-------+--------------+
+         ~~~~~~~~~~~~~~ = PES
+```
