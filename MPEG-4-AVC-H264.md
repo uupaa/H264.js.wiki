@@ -178,7 +178,7 @@ MPEG-4 はその成り立ちから、MPEG-2 や MPEG-1 で定義された用語�
 - `AU` (Access Unit)
   - 1つのピクチャを構成するために必要な情報を収めたNALUnitの集合です
   - 一般的な AU は連続したNALUnit(AUD, SPS, PPS, SEI, IDR...) から構成されます
-  - AU に SPS や PPS が含まれない場合は、1つ前の SPS や PPS をコピーして使用する必要があるようです TODO: 要確認
+  - AU に SPS や PPS が含まれない場合は、1つ前の SPS や PPS をコピーして使用する必要があるようです TODO: 要確認 → 確認済み。最後のSPSやPPSは省略された場合に備え、保持しておく必要があります
 - `AUD` (Access unit delimiter)(AU Delimiter)
   - アクセスユニットの先頭を示します
   - アクセスユニットに含まれるスライスの種類が格納されています
