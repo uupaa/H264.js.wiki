@@ -34,7 +34,7 @@
   - 188 bytes ( 4 bytes header + 184 bytes payload ) のパケットです(地デジでは 192 bytes や 204 bytes に拡張されていたりするそうです)
   - 地デジにおける仕様は http://www.arib.or.jp/english/html/overview/doc/2-STD-B31v1_7.pdf (P107)を参照してください
 
-- `MPEG-2 ES` `ES` (Elementary Stream)
+- `MPEG-2 ES` `ES` `Video ES` `Audio ES` (Elementary Stream)
   - MPEG-1/2/4 の規格に沿うようにエンコードされた状態のVideoやAudioデータをESと呼びます。
   - `ES` には、MPEG-1, MPEG-2, MPEG-4, H.264, VC-1, MP3, AAC, JPEG などを格納することができます。
 
