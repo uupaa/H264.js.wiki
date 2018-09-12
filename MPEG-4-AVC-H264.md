@@ -11,7 +11,7 @@ MPEG-4 はその成り立ちから、MPEG-2 や MPEG-1 で定義された用語�
 
 # MPEG-4
 
-- `ByteStream format` (ByteStream format)
+- `ByteStream` `ByteStream format` (ByteStream format)
   - MPEG-4 part 10 AVC/H264 の規格書の Annex B で定義されているバイトデータのフォーマットで、連続する StartCode + EBSP で構成されるバイトデータです
   - MPEG-2 TS に搭載されたH.264データを元にMP4ファイルを生成するには、以下の手順でデータ変換を行う必要があります
       1. fetch M3U8 file
