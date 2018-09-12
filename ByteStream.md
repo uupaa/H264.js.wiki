@@ -45,7 +45,7 @@ ffmpeg が生成する H.264 Raw Stream には AUD, SPS, PPS は含まれず、I
 
 SPS と PPS は、MPEG-4 part 15 AVCDecoderConfigurationRecord に格納されます。
 
-```
+```cpp
 aligned(8) class AVCDecoderConfigurationRecord {
     unsigned int(8) configurationVersion = 1;
     unsigned int(8) AVCProfileIndication;
