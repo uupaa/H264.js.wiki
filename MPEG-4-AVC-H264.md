@@ -71,10 +71,10 @@ MPEG-4 はその成り立ちから、MPEG-2 や MPEG-1 で定義された用語�
   - NALUnit の内容を知るには、先頭1byte (NALUnitHeader) を読み込み, `0`(固定値) + `nal_ref_idc (2 bit)` + `nal_unit_type (5 bit)` に分解します
 
     ```
-    |ABBCCCCC|    bit index field
-    |~       | -> 1   0     zero `0`
-    | ~~     | -> 2   1     nal_ref_idc (参照ピクチャとなるスライスが含まれているかどうか)
-    |   ~~~~~| -> 5   2     nal_unit_type (NAL Unit の type を示す識別子)
+    |ABBCCCCC|    bits field
+    |~       | -> 1    always zero `0`
+    | ~~     | -> 2    nal_ref_idc (参照ピクチャとなるスライスが含まれているかどうか)
+    |   ~~~~~| -> 5    nal_unit_type (NAL Unit の type を示す識別子)
     ```
 
   - `nal_ref_idc` (2 bit)
