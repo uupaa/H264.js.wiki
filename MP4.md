@@ -234,7 +234,7 @@ so Media Data Box headers and free space may easily be skipped, and files withou
 > mdat 内部の構造は `stbl`(SampleTable) 以下のメタデータを読み解く必要があります。
 > `stco` (Chunk Offset) を読み解くと、メディアデータのオフセットを知ることができます。オフセット値はファイル内における絶対値で記録されています。
 
-TODO: ファイル内における絶対値とは?
+TODO: ファイル内における絶対値とは? → byte配列で見た場合のオフセット値。つまり、stcoを生成する場合は、一度stcoにダミーデータを入れ、バイナリ配列を生成したうえで、stcoのboxの座標(offset)を算出し、ピンポイントでそこを書き換える必要がある (死ねる。死んだ)
 
 
 ## mdhd box
